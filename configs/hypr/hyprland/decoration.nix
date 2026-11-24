@@ -1,4 +1,4 @@
-{...}: {
+{ ... }: {
   decoration = {
     rounding = "$windowRounding";
     blur = {

@@ -1,8 +1,8 @@
 {
-  lib,
   dots,
   ...
-}: {
+}:
+{
   enableFishIntegration = dots.term.fish._meta.active;
 
   settings = {
@@ -184,12 +184,12 @@
       unknown_msg = "[◌](bold dimmed ellow)";
     };
     nodejs = {
-      detect_extensions = [];
+      detect_extensions = [ ];
       detect_files = [
         "package-lock.json"
         "yarn.lock"
       ];
-      detect_folders = ["node_modules"];
+      detect_folders = [ "node_modules" ];
       format = " [node](italic) [◫ ($version)](bold bright-green)";
       version_format = "\${raw}";
     };

@@ -1,8 +1,8 @@
 {
-  lib,
   pkgs,
   ...
-}: let
+}:
+let
   copilotPatchFilter = pkgs.writeText "copilot-patch.jq" ''
     .extensionEnabledApiProposals = (.extensionEnabledApiProposals // {})
     | .extensionEnabledApiProposals["GitHub.copilot"] = [
@@ -65,9 +65,10 @@
         "GitHub.copilot-chat"
       ] | unique)
   '';
-in {
+in
+{
   package = pkgs.vscodium.overrideAttrs (old: {
-    nativeBuildInputs = (old.nativeBuildInputs or []) ++ [ pkgs.jq ];
+    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.jq ];
     postInstall = (old.postInstall or "") + ''
       product_json=$(find "$out" -path "*/resources/app/product.json" -print -quit)
       if [ -n "$product_json" ]; then

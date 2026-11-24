@@ -1,4 +1,4 @@
-{use, ...}: {
+{ ... }: {
   # Raw attrs mapped to programs.fish
 
   enable = true;
@@ -24,9 +24,7 @@
   };
 
   interactiveShellInit = ''
-    ${
-      "cat ~/.local/state/caelestia/sequences.txt 2> /dev/null"
-    }
+    ${"cat ~/.local/state/caelestia/sequences.txt 2> /dev/null"}
   '';
   shellInitLast = ''
     # For jumping between prompts in foot terminal

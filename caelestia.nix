@@ -1,22 +1,24 @@
-inputs: {
-  config,
+inputs:
+{
   lib,
-  pkgs,
   ...
-}: let
-  mods = import ./mods.nix {inherit lib;};
-in {
-  imports = with mods;
+}:
+let
+  mods = import ./mods.nix { inherit lib; };
+in
+{
+  imports =
+    with mods;
     [
       inputs.caelestia-shell.homeManagerModules.default
     ]
-    ++ (mkMultipleMods {parentPath = [];} [
+    ++ (mkMultipleMods { parentPath = [ ]; } [
       "hypr"
-      (mkNode [] "caelestia")
+      (mkNode [ ] "caelestia")
       "btop"
       "foot"
-      (mkNode [] "term")
-      (mkNode [] "editor")
+      (mkNode [ ] "term")
+      (mkNode [ ] "editor")
     ]);
 
   options = with lib; {

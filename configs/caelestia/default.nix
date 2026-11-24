@@ -3,7 +3,8 @@
   mods,
   ...
 }:
-with mods; [
-  (mkPassMod path ["shell"])
-  (mkPassMod path ["cli"])
+with mods;
+[
+  (mkPassMod path [ "shell" ])
+  (mkPassMod path [ "cli" ])
 ]

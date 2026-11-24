@@ -1,4 +1,4 @@
-{...}: {
+{ ... }: {
   general = {
     layout = "dwindle";
     allow_tearing = false;

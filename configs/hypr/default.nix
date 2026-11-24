@@ -1,5 +1,4 @@
 {
-  config,
   lib,
   mod,
   path,
@@ -7,13 +6,14 @@
   pkgs,
   use,
   ...
-}: {
+}:
+{
   # Hypr module
 
   imports = with mods; [
-    (mkRawMod path ["variables"]) # variables.conf
-    (mkRawMod path ["scheme"]) # scheme/default.conf
-    (mkNode path ["hyprland"])
+    (mkRawMod path [ "variables" ]) # variables.conf
+    (mkRawMod path [ "scheme" ]) # scheme/default.conf
+    (mkNode path [ "hyprland" ])
   ];
   config = {
     wayland.systemd.target = "hyprland-session.target";
@@ -21,7 +21,9 @@
       enable = true;
       sourceFirst = false;
       settings = mod.settings;
-      systemd.variables = with lib; map (env: head (splitString "," env)) (use "hypr.hyprland.env" "env" []);
+      systemd.variables =
+        with lib;
+        map (env: head (splitString "," env)) (use "hypr.hyprland.env" "env" [ ]);
     };
 
     services = {
@@ -39,9 +41,7 @@
       name = mod.variables.cursorTheme;
       size = mod.variables.cursorSize;
       gtk.enable = true;
-      package =
-        lib.mkIf (mod.variables.cursorTheme == "Sweet-cursors")
-        pkgs.sweet-nova;
+      package = lib.mkIf (mod.variables.cursorTheme == "Sweet-cursors") pkgs.sweet-nova;
     };
   };
 }

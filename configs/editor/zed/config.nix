@@ -1,16 +1,24 @@
-{pkgs, ...}: {
-  extensions = ["nix" "qml"];
-  extraPackages = with pkgs; [kdePackages.qtdeclarative alejandra nixd];
+{ pkgs, ... }:
+{
+  extensions = [
+    "nix"
+    "qml"
+  ];
+  extraPackages = with pkgs; [
+    kdePackages.qtdeclarative
+    alejandra
+    nixd
+  ];
   userKeymaps = [
     {
       bindings = {
         alt-down = [
           "editor::SelectNext"
-          {replace_newest = false;}
+          { replace_newest = false; }
         ];
         alt-up = [
           "editor::SelectPrevious"
-          {replace_newest = false;}
+          { replace_newest = false; }
         ];
         ctrl-shift-down = "editor::MoveLineDown";
         ctrl-shift-up = "editor::MoveLineUp";
@@ -44,7 +52,7 @@
       nixd = {
         settings = {
           formatting = {
-            command = ["alejandra"];
+            command = [ "alejandra" ];
           };
           nixpkgs = {
             expr = "import (builtins.getFlake (builtins.toString ./.)).inputs.nixpkgs {}";
@@ -53,7 +61,7 @@
       };
       qml = {
         binary = {
-          arguments = ["-E"];
+          arguments = [ "-E" ];
         };
       };
     };

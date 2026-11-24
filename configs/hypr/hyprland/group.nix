@@ -1,4 +1,4 @@
-{...}: {
+{ ... }: {
   group = {
     "col.border_active" = "$activeWindowBorderColour";
     "col.border_inactive" = "$inactiveWindowBorderColour";

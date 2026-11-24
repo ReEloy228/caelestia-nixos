@@ -1,4 +1,4 @@
-{...}: {
+{ ... }: {
   animations = {
     enabled = true;
     _beziers.bezier = [

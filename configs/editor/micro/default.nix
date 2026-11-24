@@ -1,10 +1,8 @@
 {
-  config,
-  lib,
-  pkgs,
   mod,
   ...
-}: {
+}:
+{
   config = {
     programs.micro = {
       enable = true;

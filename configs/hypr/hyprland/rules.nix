@@ -1,7 +1,7 @@
 # Hyprland 0.53+ syntax:
 #   windowrule: effects need explicit values (e.g. "float on"), props use "match:" prefix
 #   layerrule:  same — "match:namespace" instead of bare name
-{...}: {
+{ ... }: {
   windowrule = [
     "opacity $windowOpacity override, match:fullscreen false"
     "opaque on, match:class foot|equibop|org\\.quickshell|imv|swappy"

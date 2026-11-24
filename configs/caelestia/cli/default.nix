@@ -1,10 +1,10 @@
 {
-  config,
   lib,
   mod,
   pkgs,
   ...
-}: {
+}:
+{
   config = {
     programs.caelestia.enable = true;
     programs.caelestia.cli = mod;

@@ -1,257 +1,218 @@
-{...}: {
-  #* Name of a btop++/bpytop/bashtop formatted ".theme" file, "Default" and "TTY" for builtin themes.
-  #* Themes should be placed in "../share/btop/themes" relative to binary or "$HOME/.config/btop/themes"
+{ ... }: {
+  #* Имя файла темы в формате btop++/bpytop/bashtop с расширением ".theme", а также "Default" и "TTY" для встроенных тем.
+  #* Темы должны находиться в "../share/btop/themes" относительно бинарного файла или в "$HOME/.config/btop/themes".
   color_theme = "caelestia";
 
-  #* If the theme set background should be shown, set to false if you want terminal background transparency.
+  #* Должен ли отображаться фон, заданный темой; установите false, если хотите прозрачный фон терминала.
   theme_background = false;
 
-  #* Sets if 24-bit truecolor should be used, will convert 24-bit colors to 256 color (6x6x6 color cube) if false.
+  #* Определяет, следует ли использовать 24-битный цвет (truecolor); при значении false преобразует 24-битные цвета в 256-цветную палитру (цветовой куб 6x6x6).
   truecolor = true;
 
-  #* Set to true to force tty mode regardless if a real tty has been detected or not.
-  #* Will force 16-color mode and TTY theme, set all graph symbols to "tty" and swap out other non tty friendly symbols.
+  #* Установите true для принудительного включения режима TTY независимо от того, обнаружен ли реальный TTY.
+  #* Принудительно включит 16-цветный режим и тему TTY, установит все символы графиков в "tty" и заменит другие несовместимые с TTY символы.
   force_tty = false;
 
-  #* Define presets for the layout of the boxes. Preset 0 is always all boxes shown with default settings. Max 9 presets.
-  #* Format: "box_name:P:G,box_name:P:G" P=(0 or 1) for alternate positions, G=graph symbol to use for box.
-  #* Use whitespace " " as separator between different presets.
-  #* Example: "cpu:0:default,mem:0:tty,proc:1:default cpu:0:braille,proc:0:tty"
+  #* Задает пресеты для расположения блоков. Пресет 0 — это всегда все блоки с настройками по умолчанию. Максимум 9 пресетов.
+  #* Формат: "имя_блока:P:G,имя_блока:P:G", где P=(0 или 1) для альтернативных позиций, G=символ графика для блока.
+  #* Используйте пробел " " как разделитель между разными пресетами.
+  #* Пример: "cpu:0:default,mem:0:tty,proc:1:default cpu:0:braille,proc:0:tty"
   presets = "cpu:1:default,proc:0:default cpu:0:default,mem:0:default,net:0:default cpu:0:block,net:0:tty";
 
-  #* Set to true to enable "h,j,k,l,g,G" keys for directional control in lists.
-  #* Conflicting keys for h:"help" and k:"kill" is accessible while holding shift.
+  #* Установите true, чтобы включить клавиши "h,j,k,l,g,G" для навигации в списках.
+  #* Конфликтующие клавиши h:"справка" и k:"завершить процесс" будут доступны при удержании Shift.
   vim_keys = false;
 
-  #* Rounded corners on boxes, is ignored if TTY mode is ON.
+  #* Скругленные углы у блоков; игнорируется, если включен режим TTY.
   rounded_corners = true;
 
-  #* Default symbols to use for graph creation, "braille", "block" or "tty".
-  #* "braille" offers the highest resolution but might not be included in all fonts.
-  #* "block" has half the resolution of braille but uses more common characters.
-  #* "tty" uses only 3 different symbols but will work with most fonts and should work in a real TTY.
-  #* Note that "tty" only has half the horizontal resolution of the other two, so will show a shorter historical view.
+  #* Символы по умолчанию для построения графиков: "braille", "block" или "tty".
+  #* "braille" обеспечивает наивысшее разрешение, но может поддерживаться не во всех шрифтах.
+  #* "block" имеет вдвое меньшее разрешение, чем braille, но использует более распространенные символы.
+  #* "tty" использует всего 3 разных символа, работает в большинстве шрифтов и в настоящем TTY.
+  #* Учтите, что "tty" имеет вдвое меньшее разрешение по горизонтали, поэтому показывает более короткую историю.
   graph_symbol = "braille";
 
-  # Graph symbol to use for graphs in cpu box, "default", "braille", "block" or "tty".
+  # Символ графика для блока процессора (cpu): "default", "braille", "block" или "tty".
   graph_symbol_cpu = "default";
 
-  # Graph symbol to use for graphs in gpu box, "default", "braille", "block" or "tty".
+  # Символ графика для блока видеокарты (gpu): "default", "braille", "block" или "tty".
   graph_symbol_gpu = "default";
 
-  # Graph symbol to use for graphs in cpu box, "default", "braille", "block" or "tty".
+  # Символ графика для блока памяти (mem): "default", "braille", "block" или "tty".
   graph_symbol_mem = "default";
 
-  # Graph symbol to use for graphs in cpu box, "default", "braille", "block" or "tty".
+  # Символ графика для блока сети (net): "default", "braille", "block" или "tty".
   graph_symbol_net = "default";
 
-  # Graph symbol to use for graphs in cpu box, "default", "braille", "block" or "tty".
+  # Символ графика для блока процессов (proc): "default", "braille", "block" или "tty".
   graph_symbol_proc = "default";
 
-  #* Manually set which boxes to show. Available values are "cpu mem net proc" and "gpu0" through "gpu5", separate values with whitespace.
+  #* Ручной выбор отображаемых блоков. Доступные значения: "cpu mem net proc" и от "gpu0" до "gpu5", разделяйте пробелом.
   shown_boxes = "cpu mem net proc";
 
-  #* Update time in milliseconds, recommended 2000 ms or above for better sample times for graphs.
+  #* Время обновления в миллисекундах; рекомендуется 2000 мс или выше для более точных выборок на графиках.
   update_ms = 2000;
 
-  #* Processes sorting, "pid" "program" "arguments" "threads" "user" "memory" "cpu lazy" "cpu direct",
-  #* "cpu lazy" sorts top process over time (easier to follow), "cpu direct" updates top process directly.
+  #* Сортировка процессов: "pid", "program", "arguments", "threads", "user", "memory", "cpu lazy", "cpu direct".
+  #* "cpu lazy" сортирует топовые процессы с плавным усреднением по времени (удобнее отслеживать), "cpu direct" обновляет список напрямую.
   proc_sorting = "cpu lazy";
 
-  #* Reverse sorting order, true or false.
+  #* Обратный порядок сортировки: true или false.
   proc_reversed = false;
 
-  #* Show processes as a tree.
+  #* Отображать процессы в виде дерева.
   proc_tree = false;
 
-  #* Use the cpu graph colors in the process list.
+  #* Использовать цвета графика CPU в списке процессов.
   proc_colors = true;
 
-  #* Use a darkening gradient in the process list.
+  #* Использовать градиент затемнения в списке процессов.
   proc_gradient = true;
 
-  #* If process cpu usage should be of the core it's running on or usage of the total available cpu power.
+  #* Считать загрузку CPU процессом относительно одного ядра, на котором он запущен, или от общей мощности всех ядер.
   proc_per_core = false;
 
-  #* Show process memory as bytes instead of percent.
+  #* Показывать память процесса в байтах вместо процентов.
   proc_mem_bytes = true;
 
-  #* Show cpu graph for each process.
+  #* Показывать мини-график CPU для каждого процесса.
   proc_cpu_graphs = true;
 
-  #* Use /proc/[pid]/smaps for memory information in the process info box (very slow but more accurate)
+  #* Использовать /proc/[pid]/smaps для получения данных о памяти в окне информации о процессе (очень медленно, но точнее).
   proc_info_smaps = false;
 
-  #* Show proc box on left side of screen instead of right.
+  #* Показывать блок процессов в левой части экрана вместо правой.
   proc_left = false;
 
-  #* (Linux) Filter processes tied to the Linux kernel(similar behavior to htop).
+  #* (Linux) Фильтровать процессы, связанные с ядром Linux (поведение аналогично htop).
   proc_filter_kernel = false;
 
-  #* In tree-view, always accumulate child process resources in the parent process.
+  #* В древовидном режиме всегда суммировать ресурсы дочерних процессов в родительском процессе.
   proc_aggregate = false;
 
-  #* Sets the CPU stat shown in upper half of the CPU graph, "total" is always available.
-  #* Select from a list of detected attributes from the options menu.
+  #* Задает параметр CPU, отображаемый в верхней половине графика CPU; значение "total" доступно всегда.
+  #* Выберите из списка обнаруженных атрибутов в меню настроек.
   cpu_graph_upper = "Auto";
 
-  #* Sets the CPU stat shown in lower half of the CPU graph, "total" is always available.
-  #* Select from a list of detected attributes from the options menu.
+  #* Задает параметр CPU, отображаемый в нижней половине графика CPU; значение "total" доступно всегда.
+  #* Выберите из списка обнаруженных атрибутов в меню настроек.
   cpu_graph_lower = "Auto";
 
-  #* If gpu info should be shown in the cpu box. Available values = "Auto", "On" and "Off".
+  #* Показывать ли информацию о GPU в блоке CPU. Доступные значения: "Auto", "On" и "Off".
   show_gpu_info = "Auto";
 
-  #* Toggles if the lower CPU graph should be inverted.
+  #* Переключает инвертирование (отражение) нижнего графика CPU.
   cpu_invert_lower = true;
 
-  #* Set to true to completely disable the lower CPU graph.
+  #* Установите true, чтобы полностью отключить нижний график CPU.
   cpu_single_graph = false;
 
-  #* Show cpu box at bottom of screen instead of top.
+  #* Показывать блок CPU в нижней части экрана вместо верхней.
   cpu_bottom = false;
 
-  #* Shows the system uptime in the CPU box.
+  #* Показывать время бесперебойной работы системы (uptime) в блоке CPU.
   show_uptime = true;
 
-  #* Shows the CPU package current power consumption in watts. Requires running `make setcap` or `make setuid` or running with sudo.
+  #* Показывать текущее энергопотребление пакета CPU в ваттах. Требует запуска `make setcap`, `make setuid` или запуска через sudo.
   show_cpu_watts = true;
 
-  #* Show cpu temperature.
+  #* Показывать температуру CPU.
   check_temp = true;
 
-  #* Which sensor to use for cpu temperature, use options menu to select from list of available sensors.
+  #* Какой датчик использовать для температуры CPU; используйте меню настроек для выбора из списка доступных датчиков.
   cpu_sensor = "Auto";
 
-  #* Show temperatures for cpu cores also if check_temp is true and sensors has been found.
+  #* Показывать также температуры ядер CPU, если включен check_temp и найдены датчики.
   show_coretemp = true;
 
-  #* Set a custom mapping between core and coretemp, can be needed on certain cpus to get correct temperature for correct core.
-  #* Use lm-sensors or similar to see which cores are reporting temperatures on your machine.
-  #* Format "x:y" x=core with wrong temp, y=core with correct temp, use space as separator between multiple entries.
-  #* Example: "4:0 5:1 6:3"
+  #* Задать пользовательское сопоставление между ядром и датчиком температуры (может потребоваться на некоторых CPU для правильного отображения).
+  #* Используйте lm-sensors или аналоги, чтобы узнать, какие ядра сообщают температуру на вашей системе.
+  #* Формат "x:y", где x=ядро с неверной температурой, y=ядро с верной температурой; разделяйте несколько записей пробелом.
+  #* Пример: "4:0 5:1 6:3"
   cpu_core_map = "";
 
-  #* Which temperature scale to use, available values: "celsius", "fahrenheit", "kelvin" and "rankine".
+  #* Какую шкалу температур использовать; доступные значения: "celsius", "fahrenheit", "kelvin" и "rankine".
   temp_scale = "celsius";
 
-  #* Use base 10 for bits/bytes sizes, KB = 1000 instead of KiB = 1024.
+  #* Использовать основание 10 для размеров в битах/байтах: KB = 1000 вместо KiB = 1024.
   base_10_sizes = false;
 
-  #* Show CPU frequency.
+  #* Показывать частоту CPU.
   show_cpu_freq = true;
 
-  #* Draw a clock at top of screen, formatting according to strftime, empty string to disable.
-  #* Special formatting: /host = hostname | /user = username | /uptime = system uptime
+  #* Отрисовывать часы в верхней части экрана с форматированием по правилам strftime; пустая строка отключает часы.
+  #* Специальное форматирование: /host = имя хоста | /user = имя пользователя | /uptime = аптайм системы.
   clock_format = "%X";
 
-  #* Update main ui in background when menus are showing, set this to false if the menus is flickering too much for comfort.
+  #* Обновлять основной интерфейс в фоне, когда открыты меню; установите false, если меню слишком сильно мерцают.
   background_update = true;
 
-  #* Custom cpu model name, empty string to disable.
+  #* Пользовательское название модели CPU; пустая строка отключает переопределение.
   custom_cpu_name = "";
 
-  #* Optional filter for shown disks, should be full path of a mountpoint, separate multiple values with whitespace " ".
-  #* Only disks matching the filter will be shown. Prepend exclude= to only show disks not matching the filter. Examples: disk_filter="/boot /home/user", disks_filter="exclude=/boot /home/user"
+  #* Необязательный фильтр для отображаемых дисков; указывается полный путь точки монтирования, несколько значений разделяются пробелом " ".
+  #* Будут показаны только диски, подходящие под фильтр. Добавьте префикс exclude=, чтобы показывать все диски, кроме указанных. Примеры: disks_filter="/boot /home/user", disks_filter="exclude=/boot /home/user"
   disks_filter = "";
 
-  #* Show graphs instead of meters for memory values.
+  #* Показывать графики вместо шкал (индикаторов) для значений памяти.
   mem_graphs = true;
 
-  #* Show mem box below net box instead of above.
+  #* Показывать блок памяти (mem) ниже блока сети (net), а не выше.
   mem_below_net = false;
 
-  #* Count ZFS ARC in cached and available memory.
+  #* Учитывать кэш ZFS ARC в кэшированной и доступной памяти.
   zfs_arc_cached = true;
 
-  #* If swap memory should be shown in memory box.
+  #* Показывать ли файл/раздел подкачки (swap) в блоке памяти.
   show_swap = true;
 
-  #* Show swap as a disk, ignores show_swap value above, inserts itself after first disk.
+  #* Показывать swap как отдельный диск (игнорирует значение show_swap выше), вставляется сразу после первого диска.
   swap_disk = true;
 
-  #* If mem box should be split to also show disks info.
+  #* Разделять ли блок памяти, чтобы также отображать информацию о дисках.
   show_disks = true;
 
-  #* Filter out non physical disks. Set this to false to include network disks, RAM disks and similar.
+  #* Отфильтровывать нефизические диски. Установите false, чтобы включить сетевые диски, RAM-диски и подобные.
   only_physical = true;
 
-  #* Read disks list from /etc/fstab. This also disables only_physical.
+  #* Считывать список дисков из /etc/fstab. Это также отключает параметр only_physical.
   use_fstab = true;
 
-  #* Setting this to true will hide all datasets, and only show ZFS pools. (IO stats will be calculated per-pool)
+  #* Установка значения true скроет все наборы данных (datasets) и покажет только пулы ZFS (статистика I/O будет рассчитываться на пул).
   zfs_hide_datasets = false;
 
-  #* Set to true to show available disk space for privileged users.
+  #* Установите true, чтобы показывать доступное место на диске, зарезервированное для привилегированных пользователей (root).
   disk_free_priv = false;
 
-  #* Toggles if io activity % (disk busy time) should be shown in regular disk usage view.
+  #* Переключает отображение процента активности ввода-вывода (времени занятости диска) в обычном режиме просмотра дисков.
   show_io_stat = true;
 
-  #* Toggles io mode for disks, showing big graphs for disk read/write speeds.
+  #* Переключает режим ввода-вывода (I/O) для дисков, показывая большие графики скорости чтения/записи.
   io_mode = false;
 
-  #* Set to true to show combined read/write io graphs in io mode.
+  #* Установите true, чтобы показывать совмещенные графики чтения/записи в режиме I/O.
   io_graph_combined = false;
 
-  #* Set the top speed for the io graphs in MiB/s (100 by default), use format "mountpoint:speed" separate disks with whitespace " ".
-  #* Example: "/mnt/media:100 /:20 /boot:1".
+  #* Задает максимальную скорость для графиков I/O в МиБ/с (по умолчанию 100); используйте формат "точка_монтирования:скорость", разделяя диски пробелом " ".
+  #* Пример: "/mnt/media:100 /:20 /boot:1".
   io_graph_speeds = "";
 
-  #* Set fixed values for network graphs in Mebibits. Is only used if net_auto is also set to false.
+  #* Задает фиксированные значения для сетевых графиков в мебибитах. Используется только если net_auto установлено в false.
   net_download = 100;
 
   net_upload = 100;
 
-  #* Use network graphs auto rescaling mode, ignores any values set above and rescales down to 10 Kibibytes at the lowest.
+  #* Использовать режим автоматического масштабирования сетевых графиков; игнорирует значения выше и масштабирует минимум до 10 КиБ.
   net_auto = true;
 
-  #* Sync the auto scaling for download and upload to whichever currently has the highest scale.
+  #* Синхронизировать автомасштабирование для загрузки и отдачи по тому графику, у которого сейчас выше масштаб.
   net_sync = true;
 
-  #* Starts with the Network Interface specified here.
+  #* Запускаться с указанного здесь сетевого интерфейса.
   net_iface = "";
 
-  #* "true" shows bitrates in base 10 (Kbps, Mbps). "false" shows bitrates in binary sizes (Kibps, Mibps, etc.). "Auto" uses base_10_sizes.
+  #* "true" показывает битрейт по основанию 10 (Kbps, Mbps). "false" — в двоичных единицах (Kibps, Mibps и т.д.). "Auto" использует значение base_10_sizes.
   base_10_bitrate = "Auto";
 
-  #* Show battery stats in top right if battery is present.
-  show_battery = true;
-
-  #* Which battery to use if multiple are present. "Auto" for auto detection.
-  selected_battery = "Auto";
-
-  #* Show power stats of battery next to charge indicator.
-  show_battery_watts = true;
-
-  #* Set loglevel for "~/.config/btop/btop.log" levels are: "ERROR" "WARNING" "INFO" "DEBUG".
-  #* The level set includes all lower levels, i.e. "DEBUG" will show all logging info.
-  log_level = "WARNING";
-
-  #* Measure PCIe throughput on NVIDIA cards, may impact performance on certain cards.
-  nvml_measure_pcie_speeds = true;
-
-  #* Measure PCIe throughput on AMD cards, may impact performance on certain cards.
-  rsmi_measure_pcie_speeds = true;
-
-  #* Horizontally mirror the GPU graph.
-  gpu_mirror_graph = true;
-
-  #* Custom gpu0 model name, empty string to disable.
-  custom_gpu_name0 = "";
-
-  #* Custom gpu1 model name, empty string to disable.
-  custom_gpu_name1 = "";
-
-  #* Custom gpu2 model name, empty string to disable.
-  custom_gpu_name2 = "";
-
-  #* Custom gpu3 model name, empty string to disable.
-  custom_gpu_name3 = "";
-
-  #* Custom gpu4 model name, empty string to disable.
-  custom_gpu_name4 = "";
-
-  #* Custom gpu5 model name, empty string to disable.
-  custom_gpu_name5 = "";
-}
+  #* Показывать статистику батареи в правом верхнем углу, если батарея присутствует.

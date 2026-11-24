@@ -1,4 +1,4 @@
-{...}: {
+{ ... }: {
   primary_paletteKeyColor = "7171ac";
   secondary_paletteKeyColor = "76758e";
   tertiary_paletteKeyColor = "9e648e";

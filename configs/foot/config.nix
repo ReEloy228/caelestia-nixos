@@ -1,4 +1,4 @@
-{...}: {
+{ ... }: {
   # Creating a main section because formats.ini don't use globalSection
   main = {
     shell = "fish";

@@ -3,7 +3,8 @@
   mod,
   lib,
   ...
-}: {
+}:
+{
   "$hypr" = "${config.xdg.configHome}/hypr";
   "$hl" = "${config.xdg.configHome}/hypr/hyprland";
   "$cConf" = "${config.xdg.configHome}/caelestia";
@@ -13,7 +14,8 @@
     # "mkdir -p $cConf && touch -a $cConf/hypr-vars.conf"
   ];
 
-  source = with mod.hyprland;
+  source =
+    with mod.hyprland;
     [
       "$hypr/scheme/current.conf"
       # "$cConf/hypr-vars.conf"
