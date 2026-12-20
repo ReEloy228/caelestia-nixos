@@ -13,7 +13,6 @@ in
       inputs.caelestia-shell.homeManagerModules.default
     ]
     ++ (mkMultipleMods { parentPath = [ ]; } [
-      "hypr"
       (mkNode [ ] "caelestia")
       "btop"
       "foot"

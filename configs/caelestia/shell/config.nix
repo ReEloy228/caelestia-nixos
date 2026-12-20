@@ -160,8 +160,8 @@ in
         audio = [ "pavucontrol" ];
         playback = [ "mpv" ];
         # Динамические дефолты — единственная причина, по которой use нужен в config.nix
-        explorer = [ (use "hypr.variables" "fileExplorer" "thunar") ];
-        terminal = [ (use "hypr.variables" "terminal" "foot") ];
+        explorer = [ (use "fileExplorer" "thunar") ];
+        terminal = [ (use "terminal" "foot") ];
       };
 
       battery = {
