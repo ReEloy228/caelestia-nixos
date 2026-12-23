@@ -12,7 +12,7 @@
 
     theme = {
       enableTerm = true;
-      enableHypr = dots.hypr._meta.active;
+      enableHypr = false;
       enableDiscord = true;
       enableSpicetify = true;
       enableFuzzel = true;

@@ -9,7 +9,6 @@
   config,
   options,
   dots,
-  use,
   ...
 }:
 let
@@ -160,8 +159,8 @@ in
         audio = [ "pavucontrol" ];
         playback = [ "mpv" ];
         # Динамические дефолты — единственная причина, по которой use нужен в config.nix
-        explorer = [ (use "fileExplorer" "thunar") ];
-        terminal = [ (use "terminal" "foot") ];
+        explorer = [ "thunar" ];
+        terminal = [ "foot" ];
       };
 
       battery = {
@@ -384,7 +383,7 @@ in
     # ── Services (кросс-модульная проводка через use) ──────────────────
     services = {
       # Динамическая привязка к hypr.variables
-      audioIncrement = (use "hypr.variables" "volumeStep" 10.0) / 100.0;
+      audioIncrement = 0.1;
       defaultPlayer = "Spotify";
       gpuType = "Auto";
       maxVolume = 1;
