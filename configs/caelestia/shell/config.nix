@@ -233,13 +233,12 @@ in
       hiddenApps = [ ];
       enableDangerousActions = false;
 
-      #useFuzzy = {
-      #  actions = false;
-      #  apps = false;
-      #  schemes = false;
-      #  variants = false;
-      #  wallpapers = false;
-      #};
+      useFuzzy = {
+        actions = false;
+        apps = false;
+        schemes = false;
+        wallpapers = false;
+      };
 
       # Действия используют единый источник команд (sessionCommands) и хелпер mkAction
       actions = [
