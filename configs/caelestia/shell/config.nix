@@ -233,13 +233,13 @@ in
       hiddenApps = [ ];
       enableDangerousActions = false;
 
-      useFuzzy = {
-        actions = false;
-        apps = false;
-        schemes = false;
-        variants = false;
-        wallpapers = false;
-      };
+      #useFuzzy = {
+      #  actions = false;
+      #  apps = false;
+      #  schemes = false;
+      #  variants = false;
+      #  wallpapers = false;
+      #};
 
       # Действия используют единый источник команд (sessionCommands) и хелпер mkAction
       actions = [
@@ -377,7 +377,7 @@ in
     paths = {
       mediaGif = "root:/assets/bongocat.gif";
       sessionGif = "root:/assets/kurukuru.gif";
-      wallpaperDir = "~/Pictures/Wallpapers";
+      wallpapersDir = "~/Pictures/Wallpapers";
     };
 
     # ── Services (кросс-модульная проводка через use) ──────────────────
@@ -387,7 +387,7 @@ in
       defaultPlayer = "Spotify";
       gpuType = "Auto";
       maxVolume = 1;
-      smartScheme = true;
+      #smartScheme = true;
       clockFormat = "TwentyFourHour";
       dataUnits = "Binary";
       sensorUnits = "Celsius";
