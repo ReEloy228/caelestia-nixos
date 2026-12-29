@@ -377,7 +377,7 @@ in
     paths = {
       mediaGif = "root:/assets/bongocat.gif";
       sessionGif = "root:/assets/kurukuru.gif";
-      wallpapersDir = "~/Pictures/Wallpapers";
+      #wallpapersDir = "~/Pictures/Wallpapers";
     };
 
     # ── Services (кросс-модульная проводка через use) ──────────────────
